@@ -6,8 +6,8 @@ This repository contains a solo project for CSCI3100 Software Engineering.
 
 ## Planned Technology
 
-- Ruby 3.3.8
-- Ruby on Rails 8.0
+- Ruby 3.3.14
+- Ruby on Rails 8.1
 - PostgreSQL
 - RSpec
 - Cucumber
