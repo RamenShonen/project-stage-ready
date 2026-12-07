@@ -8,3 +8,41 @@
  *
  * Consider organizing styles into separate files for maintainability.
  */
+.stage-ready {
+  box-sizing: border-box;
+  max-width: 44rem;
+  margin: 2rem auto;
+  padding: 0 1rem;
+  font: 1rem/1.55 system-ui, sans-serif;
+}
+
+.stage-ready form {
+  display: grid;
+  gap: 1rem;
+  max-width: 25rem;
+}
+
+.stage-ready label,
+.stage-ready dt {
+  display: block;
+  font-weight: 600;
+}
+
+.stage-ready input {
+  box-sizing: border-box;
+  max-width: 100%;
+  padding: 0.4rem 0.6rem;
+  font: inherit;
+}
+
+.stage-ready input:not([type="submit"]) {
+  width: 100%;
+}
+
+.stage-ready input[type="submit"] {
+  justify-self: start;
+}
+
+.stage-ready dd {
+  margin: 0 0 0.75rem;
+}

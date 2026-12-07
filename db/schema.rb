@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2026_11_25_151256) do
+ActiveRecord::Schema[8.0].define(version: 2026_12_07_052438) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -19,4 +19,17 @@ ActiveRecord::Schema[8.0].define(version: 2026_11_25_151256) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
   end
+
+  create_table "productions", force: :cascade do |t|
+    t.bigint "organization_id", null: false
+    t.string "name", null: false
+    t.string "venue", null: false
+    t.date "show_date", null: false
+    t.datetime "crew_call_at", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["organization_id"], name: "index_productions_on_organization_id"
+  end
+
+  add_foreign_key "productions", "organizations"
 end
