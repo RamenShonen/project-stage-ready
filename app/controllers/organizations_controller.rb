@@ -1,5 +1,5 @@
 class OrganizationsController < ApplicationController
   def index
-    @organizations = Organization.order(:name)
+    @organizations = current_user.organizations.order(:name)
   end
 end

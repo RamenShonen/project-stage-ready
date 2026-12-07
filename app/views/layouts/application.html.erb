@@ -23,6 +23,13 @@
   </head>
 
   <body>
+    <% if current_user %>
+      <header class="stage-ready stage-ready-account">
+        <%= link_to "StageReady", root_path %>
+        <span><%= current_user.email %></span>
+        <%= button_to "Sign out", session_path, method: :delete %>
+      </header>
+    <% end %>
     <%= yield %>
   </body>
 </html>

@@ -1,0 +1,19 @@
+<main class="stage-ready">
+  <h1>Sign in to StageReady</h1>
+
+  <% if alert %>
+    <p role="alert"><%= alert %></p>
+  <% end %>
+
+  <%= form_with url: session_path, scope: :login do |form| %>
+    <div>
+      <%= form.label :email, "Email" %>
+      <%= form.email_field :email, value: @email, required: true, autocomplete: "username" %>
+    </div>
+    <div>
+      <%= form.label :password, "Password" %>
+      <%= form.password_field :password, required: true, autocomplete: "current-password" %>
+    </div>
+    <%= form.submit "Sign in" %>
+  <% end %>
+</main>
