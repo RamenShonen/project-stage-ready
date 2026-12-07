@@ -1,5 +1,5 @@
 <main class="stage-ready">
-  <nav><%= link_to "Back to productions", organization_productions_path(@organization) %></nav>
+  <%= render "productions/navigation", organization: @organization, production: @production %>
   <% if notice %>
     <p role="status"><%= notice %></p>
   <% end %>

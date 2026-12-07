@@ -12,6 +12,11 @@ Rails.application.routes.draw do
   resource :session, only: %i[new create destroy]
   root "organizations#index"
   resources :organizations, only: [] do
-    resources :productions, only: %i[index show new create]
+    resources :productions, only: %i[index show new create] do
+      resources :crew_assignments, only: %i[index create], controller: "production_assignments", path: "crew"
+      resources :checklist_tasks, only: %i[index create], path: "checklist" do
+        patch :complete, on: :member
+      end
+    end
   end
 end

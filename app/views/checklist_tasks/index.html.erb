@@ -1,0 +1,62 @@
+<main class="stage-ready">
+  <%= render "productions/navigation", organization: @organization, production: @production %>
+  <h1>Checklist</h1>
+  <p><%= @production.name %></p>
+
+  <% if notice %>
+    <p role="status"><%= notice %></p>
+  <% end %>
+
+  <% if @tasks.any? %>
+    <ul class="stage-ready-records">
+      <% @tasks.each do |task| %>
+        <li>
+          <strong><%= task.title %></strong>
+          <span><%= task.department %> &middot; <%= task.required? ? "Required" : "Optional" %> &middot; <%= task.completed? ? "Completed" : "Open" %></span>
+          <% if task.due_date %>
+            <span>Due <%= l(task.due_date, format: "%d %b %Y") %></span>
+          <% end %>
+          <% if @membership.production_manager? %>
+            <span>Assigned to <%= task.production_assignment.crew_name %></span>
+          <% elsif !task.completed? %>
+            <%= button_to "Mark complete",
+              complete_organization_production_checklist_task_path(@organization, @production, task),
+              method: :patch, aria: { label: "Mark complete: #{task.title}" } %>
+          <% end %>
+        </li>
+      <% end %>
+    </ul>
+  <% else %>
+    <p><%= @membership.production_manager? ? "No checklist tasks yet." : "No tasks assigned to you yet." %></p>
+  <% end %>
+
+  <% if @membership.production_manager? %>
+    <h2>Add checklist task</h2>
+    <%= render "shared/form_errors", record: @task %>
+    <% if @assignments.any? %>
+      <%= form_with model: @task, url: organization_production_checklist_tasks_path(@organization, @production) do |form| %>
+        <div>
+          <%= form.label :title, "Task name" %>
+          <%= form.text_field :title, required: true %>
+        </div>
+        <div>
+          <%= form.label :department %>
+          <%= form.select :department, Production::DEPARTMENTS, { prompt: "Choose a department" }, { required: true } %>
+        </div>
+        <div>
+          <%= form.label :production_assignment_id, "Assign to" %>
+          <%= form.collection_select :production_assignment_id, @assignments, :id, :crew_name,
+            { prompt: "Choose a crew member" }, { required: true } %>
+        </div>
+        <div>
+          <%= form.label :due_date, "Due date (optional)" %>
+          <%= form.date_field :due_date %>
+        </div>
+        <label><%= form.check_box :required %> Required task</label>
+        <%= form.submit "Add task" %>
+      <% end %>
+    <% else %>
+      <p><%= link_to "Add a crew member first", organization_production_crew_assignments_path(@organization, @production) %>.</p>
+    <% end %>
+  <% end %>
+</main>

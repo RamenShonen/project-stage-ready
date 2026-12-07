@@ -16,7 +16,7 @@ This repository contains a solo project for CSCI3100 Software Engineering.
 
 ## Project Status
 
-Production creation, sign-in, and production access by company and role are implemented.
+Production creation, sign-in, crew lists, and departmental checklists are implemented. Managers add crew from their own production house and assign checklist tasks. Crew can view and complete tasks assigned to them.
 
 ## Local Demo
 
@@ -30,7 +30,7 @@ unset STAGEREADY_DEMO_PASSWORD
 rbenv exec ruby bin/rails server -b 127.0.0.1
 ```
 
-Visit `http://localhost:3000`. Use `pm.aurora@stage-ready.test` or `pm.northline@stage-ready.test` to manage shows for that company. Use `crew.aurora@stage-ready.test` or `crew.northline@stage-ready.test` to view that company's assigned demo show. The seed command sets all four passwords to the value you enter and can be rerun to reset them on your local machine.
+Visit `http://localhost:3000`. Use `pm.aurora@stage-ready.test` or `pm.northline@stage-ready.test` to manage shows for that company. The `crew.aurora@stage-ready.test` and `crew.northline@stage-ready.test` accounts are assigned to their company's demo show. Add `crew2.aurora@stage-ready.test` or `crew2.northline@stage-ready.test` from the **Crew list** to try the assignment workflow. The seed command sets the demo account passwords to the value you enter and can be rerun to reset them on your local machine.
 
 From a second terminal, run the automated tests:
 

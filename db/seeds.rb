@@ -26,6 +26,10 @@ if Rails.env.development?
         membership = crew.memberships.find_or_initialize_by(organization: organization)
         membership.update!(role: :crew_member)
 
+        additional_crew = User.find_or_initialize_by(email: "crew2.#{slug}@stage-ready.test")
+        additional_crew.update!(password: password)
+        additional_crew.memberships.find_or_initialize_by(organization: organization).update!(role: :crew_member)
+
         production = organization.productions.find_or_create_by!(name: "#{organization.name} Demo Show") do |show|
           call_time = Time.use_zone("Hong Kong") { 7.days.from_now.change(hour: 14) }
           show.venue = "Demo Theatre"
@@ -35,5 +39,7 @@ if Rails.env.development?
         membership.production_assignments.find_or_create_by!(production: production)
       end
     end
+  else
+    warn "Demo accounts were not created or updated. Set STAGEREADY_DEMO_PASSWORD and run db:seed to load them."
   end
 end

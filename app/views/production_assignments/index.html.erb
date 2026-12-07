@@ -1,0 +1,56 @@
+<main class="stage-ready">
+  <%= render "productions/navigation", organization: @organization, production: @production %>
+  <h1>Crew list</h1>
+  <p><%= @production.name %> &middot; <%= pluralize(@assignments.size, "crew member") %></p>
+
+  <% if notice %>
+    <p role="status"><%= notice %></p>
+  <% end %>
+
+  <% if @assignments.any? %>
+    <ul class="stage-ready-records">
+      <% @assignments.each do |assignment| %>
+        <li>
+          <strong><%= assignment.crew_name %></strong>
+          <% if assignment.department || assignment.position %>
+            <span><%= [assignment.department, assignment.position].compact.join(" · ") %></span>
+          <% end %>
+          <% if assignment.display_name %>
+            <span><%= assignment.membership.user.email %></span>
+          <% end %>
+        </li>
+      <% end %>
+    </ul>
+  <% else %>
+    <p>No crew assigned yet.</p>
+  <% end %>
+
+  <% if @membership.production_manager? %>
+    <h2>Add crew member</h2>
+    <%= render "shared/form_errors", record: @assignment %>
+    <% if @available_crew.any? %>
+      <%= form_with model: @assignment, url: organization_production_crew_assignments_path(@organization, @production) do |form| %>
+        <div>
+          <%= form.label :membership_id, "Crew account" %>
+          <%= form.collection_select :membership_id, @available_crew, :id, ->(membership) { membership.user.email },
+            { prompt: "Choose a crew account" }, { required: true } %>
+        </div>
+        <div>
+          <%= form.label :display_name, "Name on crew list (optional)" %>
+          <%= form.text_field :display_name %>
+        </div>
+        <div>
+          <%= form.label :department, "Department (optional)" %>
+          <%= form.select :department, Production::DEPARTMENTS, include_blank: "Choose a department" %>
+        </div>
+        <div>
+          <%= form.label :position, "Position (optional)" %>
+          <%= form.text_field :position %>
+        </div>
+        <%= form.submit "Add crew member" %>
+      <% end %>
+    <% else %>
+      <p>No unassigned crew accounts are available for this production house.</p>
+    <% end %>
+  <% end %>
+</main>
