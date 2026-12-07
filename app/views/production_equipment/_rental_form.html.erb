@@ -1,0 +1,22 @@
+<h3>Record external rental</h3>
+<%= render "shared/form_errors", record: @rental %>
+<%= form_with model: @rental, url: add_rental_organization_production_equipment_plan_path(@organization, @production) do |form| %>
+  <div>
+    <%= form.label :vendor_name, "Rental vendor" %>
+    <%= form.text_field :vendor_name, required: true %>
+  </div>
+  <div>
+    <%= form.label :item_name, "Rental item" %>
+    <%= form.text_field :item_name, required: true %>
+  </div>
+  <div>
+    <%= form.label :quantity %>
+    <%= form.number_field :quantity, required: true, min: 1, step: 1 %>
+  </div>
+  <div>
+    <%= form.label :booking_reference, "Booking reference (optional)" %>
+    <%= form.text_field :booking_reference %>
+  </div>
+  <label><%= form.check_box :required %> Required equipment</label>
+  <%= form.submit "Add external rental" %>
+<% end %>

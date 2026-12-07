@@ -1,0 +1,23 @@
+<h3>Reserve equipment</h3>
+<%= render "shared/form_errors", record: @reservation %>
+<% if @bookable_items.any? %>
+  <%= form_with model: @reservation, url: reserve_organization_production_equipment_plan_path(@organization, @production) do |form| %>
+    <p>Reservations cover whole days in Hong Kong, including the end date.</p>
+    <div>
+      <%= form.label :equipment_item_id, "Equipment item" %>
+      <%= form.collection_select :equipment_item_id, @bookable_items, :id, :name,
+        { prompt: "Choose equipment" }, { required: true } %>
+    </div>
+    <div>
+      <%= form.label :starts_on, "Start date" %>
+      <%= form.date_field :starts_on, required: true %>
+    </div>
+    <div>
+      <%= form.label :ends_on, "End date" %>
+      <%= form.date_field :ends_on, required: true %>
+    </div>
+    <%= form.submit "Reserve equipment" %>
+  <% end %>
+<% else %>
+  <p>No operational items in the <%= link_to "equipment inventory", organization_equipment_items_path(@organization) %>.</p>
+<% end %>
