@@ -7,3 +7,9 @@
 #   ["Action", "Comedy", "Drama", "Horror"].each do |genre_name|
 #     MovieGenre.find_or_create_by!(name: genre_name)
 #   end
+
+if Rails.env.development?
+  [ "Aurora Live", "Northline Events" ].each do |name|
+    Organization.find_or_create_by!(name: name)
+  end
+end

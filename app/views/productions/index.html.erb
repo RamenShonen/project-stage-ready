@@ -1,0 +1,19 @@
+<main class="stage-ready">
+  <nav><%= link_to "All production houses", root_path %></nav>
+  <h1><%= @organization.name %> productions</h1>
+  <p><%= link_to "New production", new_organization_production_path(@organization) %></p>
+
+  <% if @productions.any? %>
+    <ul>
+      <% @productions.each do |production| %>
+        <li>
+          <%= link_to production.name, [@organization, production] %>
+          &middot; <%= l(production.show_date, format: "%d %b %Y") %>
+          &middot; <%= production.venue %>
+        </li>
+      <% end %>
+    </ul>
+  <% else %>
+    <p>No productions yet.</p>
+  <% end %>
+</main>

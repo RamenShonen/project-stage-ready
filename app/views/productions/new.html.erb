@@ -1,0 +1,36 @@
+<main class="stage-ready">
+  <nav><%= link_to "Back to productions", organization_productions_path(@organization) %></nav>
+  <h1>New production</h1>
+  <p><%= @organization.name %></p>
+
+  <% if @production.errors.any? %>
+    <section role="alert">
+      <h2>Check the form</h2>
+      <ul>
+        <% @production.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </section>
+  <% end %>
+
+  <%= form_with(model: [@organization, @production]) do |form| %>
+    <div>
+      <%= form.label :name, "Production name" %>
+      <%= form.text_field :name, required: true %>
+    </div>
+    <div>
+      <%= form.label :venue %>
+      <%= form.text_field :venue, required: true %>
+    </div>
+    <div>
+      <%= form.label :show_date %>
+      <%= form.date_field :show_date, required: true %>
+    </div>
+    <div>
+      <%= form.label :crew_call_at, "Crew call time (Hong Kong)" %>
+      <%= form.datetime_local_field :crew_call_at, required: true %>
+    </div>
+    <%= form.submit "Create production" %>
+  <% end %>
+</main>
