@@ -35,8 +35,15 @@
   font: inherit;
 }
 
-.stage-ready input:not([type="submit"]) {
+.stage-ready input:not([type="submit"], [type="checkbox"]),
+.stage-ready select {
   width: 100%;
+}
+
+.stage-ready select {
+  box-sizing: border-box;
+  padding: 0.4rem 0.6rem;
+  font: inherit;
 }
 
 .stage-ready input[type="submit"] {
@@ -52,4 +59,22 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 0.5rem 1rem;
+}
+
+.stage-ready-production-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+}
+
+.stage-ready-records {
+  padding-left: 1.25rem;
+}
+
+.stage-ready-records li {
+  margin-bottom: 0.8rem;
+}
+
+.stage-ready-records li > span {
+  display: block;
 }

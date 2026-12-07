@@ -10,9 +10,23 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_07_061746) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_07_064638) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
+
+  create_table "checklist_tasks", force: :cascade do |t|
+    t.bigint "production_id", null: false
+    t.bigint "production_assignment_id", null: false
+    t.string "title", null: false
+    t.string "department", null: false
+    t.date "due_date"
+    t.boolean "required", default: true, null: false
+    t.datetime "completed_at"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["production_assignment_id"], name: "index_checklist_tasks_on_production_assignment_id"
+    t.index ["production_id"], name: "index_checklist_tasks_on_production_id"
+  end
 
   create_table "memberships", force: :cascade do |t|
     t.bigint "user_id", null: false
@@ -36,6 +50,9 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_07_061746) do
     t.bigint "production_id", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.string "display_name"
+    t.string "department"
+    t.string "position"
     t.index ["membership_id", "production_id"], name: "idx_on_membership_id_production_id_eceda33e83", unique: true
     t.index ["production_id"], name: "index_production_assignments_on_production_id"
   end
@@ -59,6 +76,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_07_061746) do
     t.index ["email"], name: "index_users_on_email", unique: true
   end
 
+  add_foreign_key "checklist_tasks", "production_assignments"
+  add_foreign_key "checklist_tasks", "productions"
   add_foreign_key "memberships", "organizations"
   add_foreign_key "memberships", "users"
   add_foreign_key "production_assignments", "memberships"
