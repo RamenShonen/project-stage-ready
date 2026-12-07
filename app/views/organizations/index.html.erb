@@ -1,6 +1,5 @@
 <main class="stage-ready">
-  <h1>StageReady</h1>
-  <p>Choose a production house to open its productions.</p>
+  <h1>Your production houses</h1>
 
   <% if @organizations.any? %>
     <ul>
@@ -9,6 +8,6 @@
       <% end %>
     </ul>
   <% else %>
-    <p>No production houses yet. Load the demo data with <code>bin/rails db:seed</code>.</p>
+    <p>Your account has no production house memberships.</p>
   <% end %>
 </main>

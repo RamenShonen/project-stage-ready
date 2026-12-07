@@ -9,7 +9,31 @@
 #   end
 
 if Rails.env.development?
-  [ "Aurora Live", "Northline Events" ].each do |name|
-    Organization.find_or_create_by!(name: name)
+  aurora = Organization.find_or_create_by!(name: "Aurora Live")
+  northline = Organization.find_or_create_by!(name: "Northline Events")
+
+  if (password = ENV["STAGEREADY_DEMO_PASSWORD"].presence)
+    abort "Choose a demo password of at least 12 characters." if password.length < 12
+
+    ApplicationRecord.transaction do
+      { aurora: aurora, northline: northline }.each do |slug, organization|
+        manager = User.find_or_initialize_by(email: "pm.#{slug}@stage-ready.test")
+        manager.update!(password: password)
+        manager.memberships.find_or_initialize_by(organization: organization).update!(role: :production_manager)
+
+        crew = User.find_or_initialize_by(email: "crew.#{slug}@stage-ready.test")
+        crew.update!(password: password)
+        membership = crew.memberships.find_or_initialize_by(organization: organization)
+        membership.update!(role: :crew_member)
+
+        production = organization.productions.find_or_create_by!(name: "#{organization.name} Demo Show") do |show|
+          call_time = Time.use_zone("Hong Kong") { 7.days.from_now.change(hour: 14) }
+          show.venue = "Demo Theatre"
+          show.show_date = call_time.to_date
+          show.crew_call_at = call_time
+        end
+        membership.production_assignments.find_or_create_by!(production: production)
+      end
+    end
   end
 end

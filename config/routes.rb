@@ -9,11 +9,9 @@ Rails.application.routes.draw do
   # get "manifest" => "rails/pwa#manifest", as: :pwa_manifest
   # get "service-worker" => "rails/pwa#service_worker", as: :pwa_service_worker
 
-  # The demo company picker is only for local development and request tests.
-  if Rails.env.local?
-    root "organizations#index"
-    resources :organizations, only: [] do
-      resources :productions, only: %i[index show new create]
-    end
+  resource :session, only: %i[new create destroy]
+  root "organizations#index"
+  resources :organizations, only: [] do
+    resources :productions, only: %i[index show new create]
   end
 end

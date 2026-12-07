@@ -1,7 +1,12 @@
 <main class="stage-ready">
-  <nav><%= link_to "All production houses", root_path %></nav>
+  <nav><%= link_to "Your production houses", root_path %></nav>
   <h1><%= @organization.name %> productions</h1>
-  <p><%= link_to "New production", new_organization_production_path(@organization) %></p>
+  <% if alert %>
+    <p role="alert"><%= alert %></p>
+  <% end %>
+  <% if @membership.production_manager? %>
+    <p><%= link_to "New production", new_organization_production_path(@organization) %></p>
+  <% end %>
 
   <% if @productions.any? %>
     <ul>
