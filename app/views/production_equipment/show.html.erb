@@ -1,0 +1,66 @@
+<main class="stage-ready">
+  <%= render "productions/navigation", organization: @organization, production: @production %>
+  <h1>Equipment</h1>
+  <p><%= @production.name %></p>
+
+  <% if notice %>
+    <p role="status"><%= notice %></p>
+  <% end %>
+
+  <section aria-labelledby="reservations-heading">
+    <h2 id="reservations-heading">In-house reservations</h2>
+    <% if @reservations.any? %>
+      <ul class="stage-ready-records">
+        <% @reservations.each do |reservation| %>
+          <li>
+            <strong><%= reservation.equipment_item.name %></strong>
+            <span>
+              <%= l(reservation.booked_from, format: "%d %b %Y") %><% if reservation.booked_through != reservation.booked_from %> to <%= l(reservation.booked_through, format: "%d %b %Y") %><% end %>
+            </span>
+            <span><%= reservation.cancelled_at? ? "Cancelled" : "Reserved · #{reservation.equipment_item.condition.humanize}" %></span>
+            <% if @membership.production_manager? && !reservation.cancelled_at? %>
+              <%= button_to "Cancel reservation", cancel_reservation_organization_production_equipment_plan_path(
+                @organization, @production, reservation_id: reservation.id), method: :patch %>
+            <% end %>
+          </li>
+        <% end %>
+      </ul>
+    <% else %>
+      <p>No reservations yet.</p>
+    <% end %>
+
+    <% if @membership.production_manager? %>
+      <%= render "reservation_form" %>
+    <% end %>
+  </section>
+
+  <section aria-labelledby="rentals-heading">
+    <h2 id="rentals-heading">External rentals</h2>
+    <%= render "shared/form_errors", record: @updated_rental if @updated_rental %>
+    <% if @rentals.any? %>
+      <ul class="stage-ready-records">
+        <% @rentals.each do |rental| %>
+          <li>
+            <strong><%= rental.quantity %> × <%= rental.item_name %></strong>
+            <span><%= rental.vendor_name %> &middot; <%= rental.required? ? "Required" : "Optional" %> &middot; <%= rental.status.humanize %></span>
+            <% if rental.booking_reference.present? %>
+              <span>Booking reference: <%= rental.booking_reference %></span>
+            <% end %>
+            <% if @membership.production_manager? %>
+              <% rental.allowed_next_statuses.each do |status| %>
+                <%= button_to "Mark #{status}", update_rental_organization_production_equipment_plan_path(
+                  @organization, @production, rental_id: rental.id), method: :patch, params: { external_rental: { status: status } } %>
+              <% end %>
+            <% end %>
+          </li>
+        <% end %>
+      </ul>
+    <% else %>
+      <p>No external rentals yet.</p>
+    <% end %>
+
+    <% if @membership.production_manager? %>
+      <%= render "rental_form" %>
+    <% end %>
+  </section>
+</main>

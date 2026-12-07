@@ -35,10 +35,6 @@ class ProductionsController < ApplicationController
       alert: "Only production managers can create productions."
   end
 
-  def use_hong_kong_time(&action)
-    Time.use_zone("Hong Kong", &action)
-  end
-
   def production_params
     params.expect(production: %i[name venue show_date crew_call_at])
   end

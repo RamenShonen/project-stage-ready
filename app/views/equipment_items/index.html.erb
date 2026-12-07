@@ -1,0 +1,35 @@
+<main class="stage-ready">
+  <nav><%= link_to "Back to productions", organization_productions_path(@organization) %></nav>
+  <h1>Equipment inventory</h1>
+  <p><%= @organization.name %></p>
+
+  <% if notice %>
+    <p role="status"><%= notice %></p>
+  <% end %>
+
+  <%= form_with url: organization_equipment_items_path(@organization), method: :get do |form| %>
+    <div>
+      <%= form.label :condition_filter, "Filter by condition" %>
+      <%= form.select :condition, EquipmentItem.conditions.keys.map { |condition| [condition.humanize, condition] },
+        { include_blank: "All conditions", selected: @condition }, { id: "condition_filter" } %>
+    </div>
+    <%= form.submit "Filter inventory" %>
+  <% end %>
+
+  <% if @items.any? %>
+    <ul class="stage-ready-records">
+      <% @items.each do |item| %>
+        <li>
+          <strong><%= item.name %></strong>
+          <span><%= item.condition.humanize %></span>
+          <%= link_to "Edit #{item.name}", edit_organization_equipment_item_path(@organization, item) %>
+        </li>
+      <% end %>
+    </ul>
+  <% else %>
+    <p>No equipment matches this view.</p>
+  <% end %>
+
+  <h2>Add equipment</h2>
+  <%= render "form", item: @item %>
+</main>

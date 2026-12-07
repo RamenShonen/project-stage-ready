@@ -6,6 +6,7 @@
   <% end %>
   <% if @membership.production_manager? %>
     <p><%= link_to "New production", new_organization_production_path(@organization) %></p>
+    <p><%= link_to "Equipment inventory", organization_equipment_items_path(@organization) %></p>
   <% end %>
 
   <% if @productions.any? %>

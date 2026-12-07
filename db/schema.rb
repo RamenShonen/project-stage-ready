@@ -10,8 +10,9 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_07_064638) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_07_071018) do
   # These are extensions that must be enabled in order to support this database
+  enable_extension "btree_gist"
   enable_extension "pg_catalog.plpgsql"
 
   create_table "checklist_tasks", force: :cascade do |t|
@@ -26,6 +27,45 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_07_064638) do
     t.datetime "updated_at", null: false
     t.index ["production_assignment_id"], name: "index_checklist_tasks_on_production_assignment_id"
     t.index ["production_id"], name: "index_checklist_tasks_on_production_id"
+  end
+
+  create_table "equipment_items", force: :cascade do |t|
+    t.bigint "organization_id", null: false
+    t.string "name", null: false
+    t.string "condition", default: "operational", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["organization_id", "name"], name: "index_equipment_items_on_organization_id_and_name", unique: true
+    t.check_constraint "condition::text = ANY (ARRAY['operational'::character varying, 'broken'::character varying, 'under_repair'::character varying, 'retired'::character varying]::text[])", name: "equipment_items_valid_condition"
+  end
+
+  create_table "equipment_reservations", force: :cascade do |t|
+    t.bigint "production_id", null: false
+    t.bigint "equipment_item_id", null: false
+    t.datetime "starts_at", null: false
+    t.datetime "ends_at", null: false
+    t.datetime "cancelled_at"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["equipment_item_id"], name: "index_equipment_reservations_on_equipment_item_id"
+    t.index ["production_id"], name: "index_equipment_reservations_on_production_id"
+    t.check_constraint "starts_at < ends_at", name: "equipment_reservations_valid_interval"
+    t.exclusion_constraint "equipment_item_id WITH =, tsrange(starts_at, ends_at, '[)'::text) WITH &&", where: "cancelled_at IS NULL", using: :gist, name: "equipment_reservations_no_overlap"
+  end
+
+  create_table "external_rentals", force: :cascade do |t|
+    t.bigint "production_id", null: false
+    t.string "vendor_name", null: false
+    t.string "item_name", null: false
+    t.integer "quantity", default: 1, null: false
+    t.string "booking_reference"
+    t.boolean "required", default: true, null: false
+    t.string "status", default: "requested", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["production_id"], name: "index_external_rentals_on_production_id"
+    t.check_constraint "quantity > 0", name: "external_rentals_positive_quantity"
+    t.check_constraint "status::text = ANY (ARRAY['requested'::character varying, 'confirmed'::character varying, 'received'::character varying, 'returned'::character varying, 'cancelled'::character varying]::text[])", name: "external_rentals_valid_status"
   end
 
   create_table "memberships", force: :cascade do |t|
@@ -78,6 +118,10 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_07_064638) do
 
   add_foreign_key "checklist_tasks", "production_assignments"
   add_foreign_key "checklist_tasks", "productions"
+  add_foreign_key "equipment_items", "organizations"
+  add_foreign_key "equipment_reservations", "equipment_items"
+  add_foreign_key "equipment_reservations", "productions"
+  add_foreign_key "external_rentals", "productions"
   add_foreign_key "memberships", "organizations"
   add_foreign_key "memberships", "users"
   add_foreign_key "production_assignments", "memberships"

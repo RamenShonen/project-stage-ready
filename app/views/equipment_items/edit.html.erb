@@ -1,0 +1,6 @@
+<main class="stage-ready">
+  <nav><%= link_to "Back to equipment inventory", organization_equipment_items_path(@organization) %></nav>
+  <h1>Edit equipment</h1>
+  <p><%= @item.name %></p>
+  <%= render "form", item: @item %>
+</main>

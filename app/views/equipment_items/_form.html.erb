@@ -1,0 +1,12 @@
+<%= render "shared/form_errors", record: item %>
+<%= form_with model: [@organization, item] do |form| %>
+  <div>
+    <%= form.label :name, "Equipment name" %>
+    <%= form.text_field :name, required: true %>
+  </div>
+  <div>
+    <%= form.label :condition %>
+    <%= form.select :condition, EquipmentItem.conditions.keys.map { |condition| [condition.humanize, condition] } %>
+  </div>
+  <%= form.submit item.persisted? ? "Save equipment" : "Add equipment" %>
+<% end %>

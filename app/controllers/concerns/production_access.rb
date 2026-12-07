@@ -20,6 +20,10 @@ module ProductionAccess
     head :forbidden unless @membership.production_manager?
   end
 
+  def use_hong_kong_time(&action)
+    Time.use_zone("Hong Kong", &action)
+  end
+
   def visible_productions
     productions = @organization.productions
     return productions if @membership.production_manager?
