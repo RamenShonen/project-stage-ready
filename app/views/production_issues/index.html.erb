@@ -1,0 +1,54 @@
+<main class="stage-ready">
+  <%= render "productions/navigation", organization: @organization, production: @production %>
+  <h1>Issues</h1>
+  <p><%= @production.name %></p>
+
+  <% if notice %>
+    <p role="status"><%= notice %></p>
+  <% end %>
+
+  <% if @issues.any? %>
+    <ul class="stage-ready-records">
+      <% @issues.each do |issue| %>
+        <li>
+          <strong><%= issue.title %></strong>
+          <span><%= issue.department %> · <%= issue.severity.humanize %> · <%= issue.resolved_at? ? "Resolved" : "Open" %></span>
+          <span>Reported by <%= issue.reported_by.email %> · <%= l(issue.created_at, format: "%d %b %Y, %H:%M") %> HKT</span>
+          <% if issue.description.present? %>
+            <p><%= issue.description %></p>
+          <% end %>
+          <% if issue.resolved_at? %>
+            <span>Resolved by <%= issue.resolved_by.email %> · <%= l(issue.resolved_at, format: "%d %b %Y, %H:%M") %> HKT</span>
+            <p><%= issue.resolution_note %></p>
+          <% elsif @membership.production_manager? %>
+            <%= render "resolution_form", issue: issue %>
+          <% end %>
+        </li>
+      <% end %>
+    </ul>
+  <% else %>
+    <p>No issues have been reported.</p>
+  <% end %>
+
+  <h2>Report an issue</h2>
+  <%= render "shared/form_errors", record: @issue %>
+  <%= form_with model: @issue, url: organization_production_issues_path(@organization, @production) do |form| %>
+    <div>
+      <%= form.label :title, "Issue title" %>
+      <%= form.text_field :title, required: true %>
+    </div>
+    <div>
+      <%= form.label :department %>
+      <%= form.select :department, Production::DEPARTMENTS, { prompt: "Choose a department" }, { required: true } %>
+    </div>
+    <div>
+      <%= form.label :severity %>
+      <%= form.select :severity, ProductionIssue.severities.keys.map { |severity| [severity.humanize, severity] } %>
+    </div>
+    <div>
+      <%= form.label :description, "Description (optional)" %>
+      <%= form.text_area :description, rows: 3 %>
+    </div>
+    <%= form.submit "Report issue" %>
+  <% end %>
+</main>

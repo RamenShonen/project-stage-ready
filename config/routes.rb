@@ -14,6 +14,10 @@ Rails.application.routes.draw do
   resources :organizations, only: [] do
     resources :equipment_items, only: %i[index create edit update], path: "inventory"
     resources :productions, only: %i[index show new create] do
+      patch :approve_ready, on: :member
+      resources :issues, only: %i[index create], controller: "production_issues" do
+        patch :resolve, on: :member
+      end
       resources :crew_assignments, only: %i[index create], controller: "production_assignments", path: "crew"
       resources :checklist_tasks, only: %i[index create], path: "checklist" do
         patch :complete, on: :member
@@ -22,8 +26,10 @@ Rails.application.routes.draw do
         member do
           post "reservations", action: :reserve, as: :reserve
           patch "reservations/:reservation_id/cancel", action: :cancel_reservation, as: :cancel_reservation
+          patch "reservations/:reservation_id/requirement", action: :update_reservation_requirement, as: :update_reservation_requirement
           post "rentals", action: :add_rental, as: :add_rental
           patch "rentals/:rental_id/status", action: :update_rental, as: :update_rental
+          patch "rentals/:rental_id/requirement", action: :update_rental_requirement, as: :update_rental_requirement
         end
       end
     end

@@ -1,0 +1,10 @@
+<% resolving = @resolving_issue if @resolving_issue&.id == issue.id %>
+<%= render "shared/form_errors", record: resolving if resolving %>
+<%= form_with model: resolving || issue, url: resolve_organization_production_issue_path(@organization, @production, issue),
+  method: :patch, namespace: "issue_#{issue.id}" do |form| %>
+  <div>
+    <%= form.label :resolution_note %>
+    <%= form.text_area :resolution_note, rows: 2, required: true %>
+  </div>
+  <%= form.submit "Resolve issue" %>
+<% end %>

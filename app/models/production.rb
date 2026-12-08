@@ -6,6 +6,8 @@ class Production < ApplicationRecord
   has_many :checklist_tasks
   has_many :equipment_reservations
   has_many :external_rentals
+  has_many :production_issues
+  has_many :production_approvals
 
   validates :name, :venue, :show_date, :crew_call_at, presence: true
 end
