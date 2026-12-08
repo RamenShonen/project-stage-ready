@@ -16,6 +16,7 @@
       <%= form.label :ends_on, "End date" %>
       <%= form.date_field :ends_on, required: true %>
     </div>
+    <label><%= form.check_box :required %> Required equipment</label>
     <%= form.submit "Reserve equipment" %>
   <% end %>
 <% else %>

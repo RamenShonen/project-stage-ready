@@ -3,6 +3,9 @@
   <% if notice %>
     <p role="status"><%= notice %></p>
   <% end %>
+  <% if alert %>
+    <p role="alert"><%= alert %></p>
+  <% end %>
   <h1><%= @production.name %></h1>
   <p><%= @organization.name %></p>
   <dl>
@@ -13,4 +16,5 @@
     <dt>Crew call time (Hong Kong)</dt>
     <dd><%= l(@production.crew_call_at, format: "%d %b %Y, %H:%M") %></dd>
   </dl>
+  <%= render "readiness" %>
 </main>

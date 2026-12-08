@@ -1,0 +1,33 @@
+<section aria-labelledby="readiness-heading">
+  <h2 id="readiness-heading">Readiness</h2>
+  <% if @ready %>
+    <p><strong>Ready</strong> · Approved by <%= @approvals.first.approved_by.email %></p>
+  <% elsif @readiness.blockers.any? %>
+    <p><strong>Not ready</strong> · This production has outstanding readiness checks.</p>
+    <% if @membership.production_manager? %>
+      <ul>
+        <% @readiness.blockers.each do |blocker| %>
+          <li><%= blocker %></li>
+        <% end %>
+      </ul>
+    <% end %>
+  <% else %>
+    <p><strong>Awaiting approval</strong> · A production manager can mark this show Ready.</p>
+  <% end %>
+
+  <% if @membership.production_manager? && !@ready %>
+    <%= button_to "Mark Ready", approve_ready_organization_production_path(@organization, @production), method: :patch %>
+  <% end %>
+
+  <% if @approvals.any? %>
+    <h3>Approval history</h3>
+    <% unless @ready %>
+      <p>The production has changed since the last approval.</p>
+    <% end %>
+    <ul>
+      <% @approvals.each do |approval| %>
+        <li><%= l(approval.created_at, format: "%d %b %Y, %H:%M") %> HKT · <%= approval.approved_by.email %></li>
+      <% end %>
+    </ul>
+  <% end %>
+</section>

@@ -10,7 +10,7 @@ class ProductionEquipmentController < ApplicationController
   end
 
   def reserve
-    attributes = params.expect(equipment_reservation: %i[equipment_item_id starts_on ends_on])
+    attributes = params.expect(equipment_reservation: %i[equipment_item_id starts_on ends_on required])
     item_id = attributes.delete(:equipment_item_id)
     item = @organization.equipment_items.find(item_id) if item_id.present?
     @reservation = @production.equipment_reservations.build(attributes.merge(equipment_item: item))
@@ -24,6 +24,12 @@ class ProductionEquipmentController < ApplicationController
   def cancel_reservation
     @production.equipment_reservations.find(params.expect(:reservation_id)).cancel!
     redirect_to_plan("Reservation cancelled.")
+  end
+
+  def update_reservation_requirement
+    reservation = @production.equipment_reservations.find(params.expect(:reservation_id))
+    reservation.update!(params.expect(equipment_reservation: [ :required ]))
+    redirect_to_plan("Reservation requirement updated.")
   end
 
   def add_rental
@@ -44,6 +50,12 @@ class ProductionEquipmentController < ApplicationController
     else
       render_plan_with_errors
     end
+  end
+
+  def update_rental_requirement
+    rental = @production.external_rentals.find(params.expect(:rental_id))
+    rental.update!(params.expect(external_rental: [ :required ]))
+    redirect_to_plan("Rental requirement updated.")
   end
 
   private

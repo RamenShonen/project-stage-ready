@@ -16,9 +16,11 @@ This repository contains a solo project for CSCI3100 Software Engineering.
 
 ## Project Status
 
-Production creation, sign-in, crew lists, departmental checklists, and equipment planning are implemented. Managers add crew and assign tasks. Crew can complete their assigned tasks and view the equipment plan for their shows.
+Production creation, sign-in, crew lists, departmental checklists, equipment planning, issue reporting and Ready approval are implemented. Managers add crew and assign tasks. Crew can complete their assigned tasks and view the equipment plan for their shows.
 
 Managers add or edit in-house inventory from **Equipment inventory** on the production list. From a show's **Equipment** page, they can reserve operational items and record external rentals. Reservations cover whole Hong Kong calendar dates, default to the show date, and include the end date. Overlapping bookings are rejected and cancelled records are kept. External rentals record vendor, gear, quantity and rental status. On a hosted PostgreSQL database, the migration requires permission to enable the trusted `btree_gist` extension.
+
+Assigned crew and managers report Normal or Critical issues on **Issues**. Managers resolve issues with a resolution note. On **Show details**, **Mark Ready** requires completed mandatory tasks, no open Critical issues, operational and reserved required gear, and confirmed or received required rentals. A manager can mark a reservation or rental optional when it is no longer required. Approval history records the manager and time. A later change to readiness inputs requires another approval.
 
 ## Local Demo
 

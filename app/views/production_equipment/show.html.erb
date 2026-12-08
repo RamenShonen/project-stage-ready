@@ -17,10 +17,16 @@
             <span>
               <%= l(reservation.booked_from, format: "%d %b %Y") %><% if reservation.booked_through != reservation.booked_from %> to <%= l(reservation.booked_through, format: "%d %b %Y") %><% end %>
             </span>
-            <span><%= reservation.cancelled_at? ? "Cancelled" : "Reserved · #{reservation.equipment_item.condition.humanize}" %></span>
+            <span><%= reservation.required? ? "Required" : "Optional" %> · <%= reservation.cancelled_at? ? "Cancelled" : "Reserved · #{reservation.equipment_item.condition.humanize}" %></span>
             <% if @membership.production_manager? && !reservation.cancelled_at? %>
               <%= button_to "Cancel reservation", cancel_reservation_organization_production_equipment_plan_path(
                 @organization, @production, reservation_id: reservation.id), method: :patch %>
+            <% end %>
+            <% if @membership.production_manager? %>
+              <%= button_to reservation.required? ? "Make optional" : "Make required",
+                update_reservation_requirement_organization_production_equipment_plan_path(@organization, @production,
+                  reservation_id: reservation.id), method: :patch,
+                params: { equipment_reservation: { required: !reservation.required? } } %>
             <% end %>
           </li>
         <% end %>
@@ -51,6 +57,9 @@
                 <%= button_to "Mark #{status}", update_rental_organization_production_equipment_plan_path(
                   @organization, @production, rental_id: rental.id), method: :patch, params: { external_rental: { status: status } } %>
               <% end %>
+              <%= button_to rental.required? ? "Make optional" : "Make required",
+                update_rental_requirement_organization_production_equipment_plan_path(@organization, @production,
+                  rental_id: rental.id), method: :patch, params: { external_rental: { required: !rental.required? } } %>
             <% end %>
           </li>
         <% end %>

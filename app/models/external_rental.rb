@@ -13,6 +13,7 @@ class ExternalRental < ApplicationRecord
   normalizes :vendor_name, :item_name, with: ->(value) { value.strip }
   validates :vendor_name, :item_name, presence: true
   validates :quantity, numericality: { only_integer: true, greater_than: 0 }
+  validates :required, inclusion: { in: [ true, false ] }
   validate :status_follows_rental_workflow
 
   def allowed_next_statuses

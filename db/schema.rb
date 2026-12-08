@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_07_071018) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_08_031113) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "btree_gist"
   enable_extension "pg_catalog.plpgsql"
@@ -47,6 +47,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_07_071018) do
     t.datetime "cancelled_at"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.boolean "required", default: true, null: false
     t.index ["equipment_item_id"], name: "index_equipment_reservations_on_equipment_item_id"
     t.index ["production_id"], name: "index_equipment_reservations_on_production_id"
     t.check_constraint "starts_at < ends_at", name: "equipment_reservations_valid_interval"
@@ -85,6 +86,16 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_07_071018) do
     t.datetime "updated_at", null: false
   end
 
+  create_table "production_approvals", force: :cascade do |t|
+    t.bigint "production_id", null: false
+    t.bigint "approved_by_id", null: false
+    t.string "readiness_digest", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["approved_by_id"], name: "index_production_approvals_on_approved_by_id"
+    t.index ["production_id", "id"], name: "index_production_approvals_on_production_id_and_id"
+  end
+
   create_table "production_assignments", force: :cascade do |t|
     t.bigint "membership_id", null: false
     t.bigint "production_id", null: false
@@ -95,6 +106,25 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_07_071018) do
     t.string "position"
     t.index ["membership_id", "production_id"], name: "idx_on_membership_id_production_id_eceda33e83", unique: true
     t.index ["production_id"], name: "index_production_assignments_on_production_id"
+  end
+
+  create_table "production_issues", force: :cascade do |t|
+    t.bigint "production_id", null: false
+    t.bigint "reported_by_id", null: false
+    t.bigint "resolved_by_id"
+    t.string "title", null: false
+    t.string "department", null: false
+    t.string "severity", default: "normal", null: false
+    t.text "description"
+    t.text "resolution_note"
+    t.datetime "resolved_at"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["production_id"], name: "index_production_issues_on_production_id"
+    t.index ["reported_by_id"], name: "index_production_issues_on_reported_by_id"
+    t.index ["resolved_by_id"], name: "index_production_issues_on_resolved_by_id"
+    t.check_constraint "resolved_at IS NULL AND resolved_by_id IS NULL AND resolution_note IS NULL OR resolved_at IS NOT NULL AND resolved_by_id IS NOT NULL AND resolution_note IS NOT NULL", name: "production_issues_resolution_details"
+    t.check_constraint "severity::text = ANY (ARRAY['normal'::character varying, 'critical'::character varying]::text[])", name: "production_issues_valid_severity"
   end
 
   create_table "productions", force: :cascade do |t|
@@ -124,7 +154,12 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_07_071018) do
   add_foreign_key "external_rentals", "productions"
   add_foreign_key "memberships", "organizations"
   add_foreign_key "memberships", "users"
+  add_foreign_key "production_approvals", "productions"
+  add_foreign_key "production_approvals", "users", column: "approved_by_id"
   add_foreign_key "production_assignments", "memberships"
   add_foreign_key "production_assignments", "productions"
+  add_foreign_key "production_issues", "productions"
+  add_foreign_key "production_issues", "users", column: "reported_by_id"
+  add_foreign_key "production_issues", "users", column: "resolved_by_id"
   add_foreign_key "productions", "organizations"
 end

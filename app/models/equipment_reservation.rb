@@ -9,6 +9,7 @@ class EquipmentReservation < ApplicationRecord
   scope :active, -> { where(cancelled_at: nil) }
 
   validates :starts_at, :ends_at, presence: true
+  validates :required, inclusion: { in: [ true, false ] }
   validates :ends_at, comparison: { greater_than: :starts_at }, if: -> { starts_at.present? && ends_at.present? }
   validate :equipment_belongs_to_production_organization
   validate :equipment_is_operational, on: :create
