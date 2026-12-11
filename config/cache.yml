@@ -12,5 +12,7 @@ test:
   <<: *default
 
 production:
+<% unless ENV["STAGEREADY_HOSTED_DEMO"] == "1" %>
   database: cache
+<% end %>
   <<: *default
