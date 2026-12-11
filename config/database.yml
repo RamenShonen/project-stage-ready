@@ -79,6 +79,10 @@ test:
 # for a full overview on how database connection configuration can be specified.
 #
 production:
+<% if ENV["STAGEREADY_HOSTED_DEMO"] == "1" %>
+  <<: *default
+  url: <%= ENV.fetch("DATABASE_URL") %>
+<% else %>
   primary: &primary_production
     <<: *default
     database: stage_ready_production
@@ -96,3 +100,4 @@ production:
     <<: *primary_production
     database: stage_ready_production_cable
     migrations_paths: db/cable_migrate
+<% end %>
