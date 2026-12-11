@@ -80,9 +80,13 @@ Suggested video sequence: identify StageReady and the show, log in as Crew to co
 
 This demo uses seeded accounts and one crew call time per production. It does not implement a standalone external-contact directory, individual call times, or automated vendor bookings. Rental status records are managed manually.
 
-## Acknowledgements
+## Development contributions and acknowledgements
 
-The project uses the Rails-generated application skeleton, RSpec Rails, Cucumber Rails, SimpleCov and the Render Rails deployment documentation. OpenAI Codex assisted with planning, Rails implementation, tests, troubleshooting and deployment/documentation preparation. The student performed manual browser checks, ran and reviewed tests, and managed the repository's commits and pull requests.
+I led StageReady's product decisions, feature verification, and release. I applied the iterative development and testing practices by defining the pre-show workflow, testing features in the browser as both a Production Manager and a Crew member, running RSpec and Cucumber, and reviewing GitHub Actions before merging feature pull requests. I also deployed the course demo on Render.
+
+I used OpenAI Codex to check the files, interpret Ruby documentation, and research deployment options. Codex also assisted with planning, drafting and revising parts of the Rails implementation and automated tests, and troubleshooting CI.
+
+The project uses the Rails-generated application skeleton, RSpec Rails, Cucumber Rails, SimpleCov, and the Render Rails deployment documentation.
 
 ## Disclaimer
 
