@@ -68,11 +68,11 @@ One TDD/BDD example is the Ready gate. The acceptance scenario has Crew report a
 
 ## Hosted demo and submission
 
-**Deployed URL:** Add the verified Render URL before final submission.
+**Deployed URL:** [StageReady course demo](https://stageready-course-demo.onrender.com/)
 
-After merging the deployment branch, create a [Render Blueprint](https://render.com/docs/infrastructure-as-code) from this repository's `main` branch. Its `render.yaml` creates one web service and one private-network PostgreSQL database. Supply a fresh `STAGEREADY_DEMO_PASSWORD` in Render. Render generates the signing secret and supplies the internal database URL. The build compiles assets, prepares the database and seeds the labeled course demo.
+To reproduce the hosted setup, create a [Render Blueprint](https://render.com/docs/infrastructure-as-code) from this repository's `main` branch. Its `render.yaml` creates one web service and one private-network PostgreSQL database. Supply a fresh `STAGEREADY_DEMO_PASSWORD` in Render. Render generates the signing secret and supplies the internal database URL. The build compiles assets, prepares the database and seeds the labeled course demo.
 
-After adding the deployed URL to this README, freeze the final revision. Verify its GitHub CI run, deploy that exact SHA using **Manual Deploy → Deploy a specific commit**, and record the 2–3 minute demonstration on that deployment. Include the repository URL, exact SHA and accessible video in the course submission. Provide the matching CI run URL, deployed URL and demo password with the submission. Keep the deployment available through grading. Render Free Postgres expires 30 days after creation.
+For submission, verify the GitHub CI run for the final `main` commit and deploy that exact SHA using **Manual Deploy → Deploy a specific commit**. Record the 2–3 minute demonstration on that deployment. Include the repository URL, exact SHA, matching CI run URL, deployed URL and accessible video in the course submission. Share the demo password privately through the course submission channel. Keep the deployment available through grading. Render Free Postgres expires 30 days after creation.
 
 Suggested video sequence: identify StageReady and the show, log in as Crew to complete a task and report a Critical issue, switch to the PM and show the blocked Ready action, then resolve the issue and approve. Confirm any required rental on the Equipment page if it remains a blocker. Keep the browser's password entry hidden and verify the video link works for the graders.
 
