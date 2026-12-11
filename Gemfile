@@ -60,7 +60,7 @@ end
 
 group :test do
   gem "simplecov", "~> 0.22.0", require: false
-  gem "cucumber-rails", "~> 4.1", require: false
+  gem "cucumber-rails", "~> 4.2", require: false
   gem "database_cleaner-active_record", "~> 2.2", require: false
 
   # Use system testing [https://guides.rubyonrails.org/testing.html#system-testing]
